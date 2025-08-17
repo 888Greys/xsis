@@ -45,6 +45,9 @@ class User(Base):
     # Relationships
     posts = relationship("Post", back_populates="author", cascade="all, delete-orphan")
     threads = relationship("Thread", back_populates="author", cascade="all, delete-orphan")
+    uploaded_files = relationship("FileUpload", back_populates="uploader")
+    sent_messages = relationship("PrivateMessage", foreign_keys="PrivateMessage.sender_id", back_populates="sender")
+    received_messages = relationship("PrivateMessage", foreign_keys="PrivateMessage.recipient_id", back_populates="recipient")
     
     @staticmethod
     def hash_email(email: str) -> str:

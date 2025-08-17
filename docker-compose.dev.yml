@@ -41,7 +41,7 @@ services:
 
   # FastAPI Application
   api:
-    image: forum-api:latest
+    build: .
     container_name: forum_api
     environment:
       DATABASE_URL: postgresql://forum_user:forum_password@postgres:5432/forum_db

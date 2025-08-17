@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     rate_limit_window: int = 3600  # 1 hour in seconds
     
     # File Upload
+    upload_dir: str = "uploads"
     max_file_size: int = 10 * 1024 * 1024  # 10MB
     allowed_file_types: list = [".jpg", ".jpeg", ".png", ".gif", ".pdf", ".txt"]
     

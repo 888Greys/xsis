@@ -67,6 +67,7 @@ class Thread(Base):
     author = relationship("User", back_populates="threads")
     category = relationship("Category", back_populates="threads")
     posts = relationship("Post", back_populates="thread", cascade="all, delete-orphan")
+    attachments = relationship("ThreadAttachment", back_populates="thread", cascade="all, delete-orphan")
     
     def __repr__(self):
         return f"<Thread(id={self.id}, title='{self.title[:50]}...')>"
@@ -104,6 +105,7 @@ class Post(Base):
     author = relationship("User", back_populates="posts")
     thread = relationship("Thread", back_populates="posts")
     parent = relationship("Post", remote_side=[id], backref="replies")
+    attachments = relationship("PostAttachment", back_populates="post", cascade="all, delete-orphan")
     
     def __repr__(self):
         return f"<Post(id={self.id}, thread_id={self.thread_id})>"
@@ -133,8 +135,9 @@ class PrivateMessage(Base):
     read_at = Column(DateTime(timezone=True), nullable=True)
     
     # Relationships
-    sender = relationship("User", foreign_keys=[sender_id])
-    recipient = relationship("User", foreign_keys=[recipient_id])
+    sender = relationship("User", foreign_keys=[sender_id], back_populates="sent_messages")
+    recipient = relationship("User", foreign_keys=[recipient_id], back_populates="received_messages")
+    attachments = relationship("MessageAttachment", back_populates="message", cascade="all, delete-orphan")
     
     def __repr__(self):
         return f"<PrivateMessage(id={self.id}, subject='{self.subject[:30]}...')>"

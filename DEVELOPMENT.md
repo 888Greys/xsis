@@ -1,414 +1,386 @@
-# Development Guide
+# XSIS Development Guide
 
-## Project Structure
+## 📋 **Current Project Status**
+
+### **✅ COMPLETED PHASES**
+
+#### **Phase 1: Foundation**
+- ✅ User Authentication System (`app/api/auth.py`, `app/services/auth_service.py`)
+- ✅ Email Verification (`app/core/email.py`)
+- ✅ Database Models (`app/models/user.py`, `app/models/forum.py`)
+- ✅ Forum Basic Operations (`app/api/forum.py`, `app/services/forum_service.py`)
+- ✅ Docker Infrastructure (`docker-compose.dev.yml`, `Dockerfile`)
+- ✅ API Documentation (FastAPI auto-generated)
+
+#### **Phase 2: Advanced Features**
+- ✅ File Upload System (`app/api/files.py`, `app/services/file_service.py`)
+- ✅ File Models (`app/models/file.py`)
+- ✅ Private Messaging (`app/api/messages.py`, `app/services/message_service.py`)
+- ✅ Message Schemas (`app/schemas/message.py`)
+- ✅ File Attachment System (thread/post/message attachments)
+- ✅ Enhanced Database Relationships
+- ✅ Security & Validation for all new features
+
+### **🚀 READY FOR PHASE 3**
+
+#### **Next Priority Features:**
+1. **Real-time Notifications** (WebSocket integration)
+2. **Advanced Search** (Full-text search with PostgreSQL)
+3. **User Profiles** (Extended user information)
+4. **Content Moderation** (Reporting and moderation tools)
+
+---
+
+## 🛠️ **Development Environment Setup**
+
+### **Quick Start (Recommended)**
+```bash
+# Clone repository
+git clone https://github.com/YOUR_USERNAME/xsis.git
+cd xsis
+
+# Start with Docker
+docker-compose -f docker-compose.dev.yml up -d
+
+# Verify
+curl http://localhost:8000/health
+```
+
+### **Local Development Setup**
+```bash
+# Python environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+# Database setup (requires PostgreSQL and Redis running)
+alembic upgrade head
+
+# Start application
+python run.py
+```
+
+---
+
+## 📁 **Project Structure Overview**
 
 ```
 xsis/
 ├── app/
-│   ├── __init__.py
-│   ├── main.py                 # FastAPI application entry point
-│   ├── config.py               # Configuration management
-│   ├── database.py             # Database connection and session
+│   ├── api/                    # API Endpoints
+│   │   ├── auth.py            # ✅ Authentication endpoints
+│   │   ├── forum.py           # ✅ Forum management
+│   │   ├── files.py           # ✅ File upload/management (Phase 2)
+│   │   └── messages.py        # ✅ Private messaging (Phase 2)
 │   │
-│   ├── api/                    # API route handlers
-│   │   ├── __init__.py
-│   │   └── auth.py             # Authentication endpoints
+│   ├── core/                   # Core Utilities
+│   │   ├── security.py        # ✅ Security functions
+│   │   └── email.py           # ✅ Email utilities
 │   │
-│   ├── core/                   # Core utilities
-│   │   ├── __init__.py
-│   │   ├── security.py         # JWT, password hashing, auth
-│   │   └── email.py            # Email service and templates
+│   ├── models/                 # Database Models
+│   │   ├── user.py            # ✅ User model
+│   │   ├── forum.py           # ✅ Forum models (Category, Thread, Post, PrivateMessage)
+│   │   └── file.py            # ✅ File models (Phase 2)
 │   │
-│   ├── models/                 # SQLAlchemy database models
-│   │   ├── __init__.py
-│   │   ├── user.py             # User model
-│   │   └── forum.py            # Forum-related models
+│   ├── schemas/                # Pydantic Schemas
+│   │   ├── auth.py            # ✅ Authentication schemas
+│   │   ├── forum.py           # ✅ Forum schemas
+│   │   ├── file.py            # ✅ File schemas (Phase 2)
+│   │   └── message.py         # ✅ Message schemas (Phase 2)
 │   │
-���   ├── schemas/                # Pydantic schemas for validation
-│   │   ├── __init__.py
-│   │   └── user.py             # User-related schemas
+│   ├── services/               # Business Logic
+│   │   ├── auth_service.py    # ✅ Authentication logic
+│   │   ├── forum_service.py   # ✅ Forum operations
+│   │   ├── file_service.py    # ✅ File operations (Phase 2)
+│   │   └── message_service.py # ✅ Messaging logic (Phase 2)
 │   │
-│   └── services/               # Business logic layer
-│       ├── __init__.py
-│       └── auth_service.py     # Authentication business logic
+│   ├── config.py              # ✅ Application configuration
+│   ├── database.py            # ✅ Database setup
+│   └── main.py                # ✅ FastAPI application
 │
-├── alembic/                    # Database migrations
-│   ├── env.py                  # Alembic environment
-│   ├── script.py.mako          # Migration template
-│   └── versions/               # Migration files
-│
-├── docker-compose.dev.yml      # Development Docker setup
-├── Dockerfile                  # Container definition
-├── requirements.txt            # Python dependencies
-├── alembic.ini                 # Alembic configuration
-├── run.py                      # Development server runner
-├── .env.example                # Environment variables template
-├── .gitignore                  # Git ignore rules
-└── README.md                   # Project documentation
+├── uploads/                    # ✅ File storage (Phase 2)
+├── alembic/                    # ✅ Database migrations
+├── docker-compose.dev.yml      # ✅ Docker development setup
+├── Dockerfile                  # ✅ Container definition
+├── requirements.txt            # ✅ Python dependencies
+└── run.py                      # ✅ Development server
 ```
 
-## Development Setup
+---
 
-### Local Development
+## 🔄 **Development Workflow**
 
-1. **Create virtual environment:**
+### **Making Changes**
+1. **Create feature branch:**
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+
+2. **Make your changes** in the appropriate files
+
+3. **Test your changes:**
+   ```bash
+   # Restart containers if needed
+   docker-compose -f docker-compose.dev.yml up -d --build
+   
+   # Test endpoints
+   curl http://localhost:8000/health
+   curl http://localhost:8000/docs
+   ```
+
+4. **Commit and push:**
+   ```bash
+   git add .
+   git commit -m "Add: your feature description"
+   git push origin feature/your-feature-name
+   ```
+
+### **Database Changes**
+1. **Modify models** in `app/models/`
+2. **Generate migration:**
+   ```bash
+   alembic revision --autogenerate -m "Description of changes"
+   ```
+3. **Apply migration:**
+   ```bash
+   alembic upgrade head
+   ```
+
+---
+
+## 🎯 **Phase 3 Implementation Guide**
+
+### **1. Real-time Notifications (WebSocket)**
+
+**Files to create/modify:**
+- `app/api/websocket.py` - WebSocket endpoints
+- `app/services/notification_service.py` - Notification logic
+- `app/models/notification.py` - Notification models
+- `app/schemas/notification.py` - Notification schemas
+
+**Implementation steps:**
+1. Add WebSocket dependencies to `requirements.txt`
+2. Create notification database models
+3. Implement WebSocket connection management
+4. Add notification triggers for messages, posts, etc.
+5. Create client-side WebSocket handling
+
+### **2. Advanced Search**
+
+**Files to create/modify:**
+- `app/services/search_service.py` - Search logic
+- `app/api/search.py` - Search endpoints
+- `app/schemas/search.py` - Search schemas
+- Database indexes for full-text search
+
+**Implementation steps:**
+1. Add PostgreSQL full-text search indexes
+2. Implement search service with ranking
+3. Add search filters (date, category, user, etc.)
+4. Create advanced search API endpoints
+5. Add search result highlighting
+
+### **3. User Profiles**
+
+**Files to create/modify:**
+- `app/models/profile.py` - Extended user profile models
+- `app/api/profiles.py` - Profile management endpoints
+- `app/services/profile_service.py` - Profile logic
+- `app/schemas/profile.py` - Profile schemas
+
+**Implementation steps:**
+1. Create user profile models
+2. Add profile picture upload
+3. Implement profile customization
+4. Add user preferences
+5. Create profile viewing endpoints
+
+### **4. Content Moderation**
+
+**Files to create/modify:**
+- `app/models/moderation.py` - Moderation models
+- `app/api/moderation.py` - Moderation endpoints
+- `app/services/moderation_service.py` - Moderation logic
+- `app/schemas/moderation.py` - Moderation schemas
+
+**Implementation steps:**
+1. Create reporting system models
+2. Implement content flagging
+3. Add moderation queue
+4. Create moderation tools
+5. Add automated content filtering
+
+---
+
+## 🧪 **Testing Strategy**
+
+### **Current Testing**
+- Manual API testing via curl/Postman
+- Docker health checks
+- Basic endpoint validation
+
+### **Recommended Testing (Phase 3)**
+1. **Unit Tests:**
+   ```bash
+   # Add to requirements.txt
+   pytest==7.4.0
+   pytest-asyncio==0.21.0
+   httpx==0.24.0
+   
+   # Create tests/
+   mkdir tests
+   # Add test files for each service
+   ```
+
+2. **Integration Tests:**
+   - Database operations
+   - API endpoint testing
+   - File upload/download testing
+
+3. **Load Testing:**
+   - WebSocket connection limits
+   - File upload performance
+   - Database query optimization
+
+---
+
+## 🚀 **Deployment Options**
+
+### **Development (Current)**
 ```bash
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-```
-
-2. **Install dependencies:**
-```bash
-pip install -r requirements.txt
-```
-
-3. **Setup environment:**
-```bash
-cp .env.example .env
-# Edit .env with your local settings
-```
-
-4. **Start databases:**
-```bash
-# Option 1: Use Docker for databases only
-docker-compose -f docker-compose.dev.yml up -d postgres redis
-
-# Option 2: Install locally
-# PostgreSQL and Redis on your system
-```
-
-5. **Run migrations:**
-```bash
-alembic upgrade head
-```
-
-6. **Start development server:**
-```bash
-python run.py
-```
-
-### Docker Development
-
-```bash
-# Start all services
 docker-compose -f docker-compose.dev.yml up -d
-
-# View logs
-docker-compose -f docker-compose.dev.yml logs -f
-
-# Stop services
-docker-compose -f docker-compose.dev.yml down
 ```
 
-## Code Style and Standards
+### **Production (Future)**
+1. **Docker Swarm:**
+   - Create `docker-compose.prod.yml`
+   - Add production environment variables
+   - Configure SSL/TLS
 
-### Python Code Style
-- Follow PEP 8
-- Use type hints for all functions
-- Maximum line length: 88 characters (Black formatter)
-- Use docstrings for all public functions and classes
+2. **Kubernetes:**
+   - Create Kubernetes manifests
+   - Add horizontal pod autoscaling
+   - Configure ingress
 
-### Example Function:
-```python
-def create_user(user_data: UserRegistration, db: Session) -> User:
-    """
-    Create a new user with email verification.
-    
-    Args:
-        user_data: User registration data
-        db: Database session
-        
-    Returns:
-        Created user instance
-        
-    Raises:
-        HTTPException: If username or email already exists
-    """
-    # Implementation here
-    pass
-```
+3. **Cloud Deployment:**
+   - AWS ECS/EKS
+   - Google Cloud Run/GKE
+   - Azure Container Instances/AKS
 
-### Import Organization:
-```python
-# Standard library imports
-import os
-from datetime import datetime
-from typing import Optional
+---
 
-# Third-party imports
-from fastapi import FastAPI, HTTPException
-from sqlalchemy.orm import Session
+## 📊 **Performance Considerations**
 
-# Local imports
-from app.models.user import User
-from app.schemas.user import UserRegistration
-```
+### **Current Optimizations**
+- ✅ Database connection pooling
+- ✅ Redis caching
+- ✅ Async operations
+- ✅ File hash deduplication
 
-## Database Development
+### **Future Optimizations (Phase 3+)**
+- [ ] Database query optimization
+- [ ] CDN for file storage
+- [ ] Message queue for background tasks
+- [ ] Database read replicas
+- [ ] API response caching
 
-### Creating New Models
+---
 
-1. **Add model to appropriate file in `app/models/`:**
-```python
-class NewModel(Base):
-    __tablename__ = "new_models"
-    
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(100), nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-```
+## 🔒 **Security Checklist**
 
-2. **Import in `app/models/__init__.py`:**
-```python
-from .user import User
-from .forum import Category, Thread, Post
-from .new_model import NewModel  # Add this
-```
+### **✅ Implemented**
+- Password hashing (bcrypt)
+- JWT authentication
+- Email hashing for privacy
+- Input validation (Pydantic)
+- SQL injection protection
+- File type/size validation
+- Access control
 
-3. **Generate migration:**
-```bash
-alembic revision --autogenerate -m "Add new model"
-```
+### **🔄 Phase 3 Security**
+- [ ] Rate limiting implementation
+- [ ] CSRF protection
+- [ ] Content Security Policy
+- [ ] API key management
+- [ ] Audit logging
+- [ ] Security headers
 
-4. **Review and apply migration:**
-```bash
-# Review the generated migration file
-alembic upgrade head
-```
+---
 
-### Migration Best Practices
+## 📝 **Documentation**
 
-- Always review auto-generated migrations
-- Add meaningful migration messages
-- Test migrations on development data
-- Never edit applied migrations
-- Use `alembic downgrade` for rollbacks
+### **✅ Current Documentation**
+- README.md - Project overview
+- API documentation (auto-generated at `/docs`)
+- Docker setup instructions
 
-## API Development
+### **🔄 Future Documentation**
+- [ ] API usage examples
+- [ ] Deployment guides
+- [ ] Contributing guidelines
+- [ ] Security best practices
+- [ ] Performance tuning guide
 
-### Adding New Endpoints
+---
 
-1. **Create schema in `app/schemas/`:**
-```python
-class NewItemCreate(BaseModel):
-    name: str = Field(..., min_length=1, max_length=100)
-    description: Optional[str] = None
-```
+## 🤝 **Contributing Guidelines**
 
-2. **Add business logic in `app/services/`:**
-```python
-class NewItemService:
-    @staticmethod
-    def create_item(item_data: NewItemCreate, db: Session) -> NewItem:
-        # Business logic here
-        pass
-```
+### **Code Standards**
+- Follow PEP 8 for Python code
+- Use type hints throughout
+- Add docstrings to functions and classes
+- Write comprehensive tests
 
-3. **Create API routes in `app/api/`:**
-```python
-@router.post("/items", response_model=NewItemResponse)
-def create_item(
-    item_data: NewItemCreate,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
-):
-    return NewItemService.create_item(item_data, db)
-```
+### **Git Workflow**
+1. Create feature branch from `main`
+2. Make changes with clear commit messages
+3. Test thoroughly
+4. Create pull request
+5. Code review and merge
 
-4. **Include router in `app/main.py`:**
-```python
-from app.api.new_items import router as items_router
-app.include_router(items_router, prefix="/api/v1")
-```
+### **Pull Request Template**
+```markdown
+## Description
+Brief description of changes
+
+## Type of Change
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Documentation update
 
 ## Testing
+- [ ] Tests pass
+- [ ] Manual testing completed
+- [ ] Documentation updated
 
-### Running Tests
-```bash
-# Install test dependencies
-pip install pytest pytest-asyncio httpx
-
-# Run all tests
-pytest
-
-# Run with coverage
-pytest --cov=app
-
-# Run specific test file
-pytest tests/test_auth.py
+## Checklist
+- [ ] Code follows style guidelines
+- [ ] Self-review completed
+- [ ] Comments added for complex code
 ```
 
-### Writing Tests
-```python
-import pytest
-from fastapi.testclient import TestClient
-from app.main import app
+---
 
-client = TestClient(app)
+## 🎯 **Next Steps Summary**
 
-def test_register_user():
-    response = client.post(
-        "/api/v1/auth/register",
-        json={
-            "username": "testuser",
-            "email": "test@example.com",
-            "password": "TestPass123!",
-            "confirm_password": "TestPass123!"
-        }
-    )
-    assert response.status_code == 201
-    assert "user_id" in response.json()
-```
+### **Immediate Actions**
+1. **Push to GitHub** using the commands in README.md
+2. **Set up development environment** for future work
+3. **Plan Phase 3 features** based on priorities
 
-## Environment Configuration
+### **Phase 3 Priority Order**
+1. **WebSocket Notifications** (highest impact)
+2. **Advanced Search** (user experience)
+3. **User Profiles** (engagement)
+4. **Content Moderation** (community management)
 
-### Development (.env)
-```env
-DEBUG=true
-ENVIRONMENT=development
-DATABASE_URL=postgresql://user:pass@localhost:5432/forum_db
-SECRET_KEY=dev-secret-key
-```
+### **Long-term Goals**
+- Mobile app development
+- Advanced privacy features
+- Scaling for high traffic
+- Community features
 
-### Production
-```env
-DEBUG=false
-ENVIRONMENT=production
-DATABASE_URL=postgresql://user:pass@prod-db:5432/forum_db
-SECRET_KEY=super-secure-production-key
-```
+---
 
-## Debugging
-
-### Common Issues
-
-1. **Database Connection Errors:**
-```bash
-# Check if PostgreSQL is running
-docker-compose -f docker-compose.dev.yml ps postgres
-
-# Check logs
-docker logs forum_postgres
-```
-
-2. **Migration Errors:**
-```bash
-# Check current migration status
-alembic current
-
-# View migration history
-alembic history
-
-# Rollback if needed
-alembic downgrade -1
-```
-
-3. **Import Errors:**
-```bash
-# Ensure PYTHONPATH is set
-export PYTHONPATH="${PYTHONPATH}:$(pwd)"
-```
-
-### Logging
-
-The application uses Python's logging module:
-```python
-import logging
-
-logger = logging.getLogger(__name__)
-logger.info("User registered successfully")
-logger.error("Database connection failed")
-```
-
-## Performance Optimization
-
-### Database Optimization
-- Use database indexes appropriately
-- Implement connection pooling
-- Use async database operations where possible
-- Monitor query performance
-
-### API Optimization
-- Implement response caching with Redis
-- Use background tasks for heavy operations
-- Implement proper pagination
-- Use database query optimization
-
-## Security Considerations
-
-### Development Security
-- Never commit secrets to version control
-- Use environment variables for configuration
-- Implement proper input validation
-- Use HTTPS in production
-- Regular dependency updates
-
-### Code Review Checklist
-- [ ] No hardcoded secrets
-- [ ] Proper error handling
-- [ ] Input validation implemented
-- [ ] Authentication/authorization checked
-- [ ] Database queries optimized
-- [ ] Tests written and passing
-
-## Deployment
-
-### Building for Production
-```bash
-# Build Docker image
-docker build -t xsis-forum:latest .
-
-# Run production container
-docker run -d \
-  --name xsis-forum \
-  -p 8000:8000 \
-  --env-file .env.production \
-  xsis-forum:latest
-```
-
-### Health Monitoring
-- Monitor `/health` endpoint
-- Set up logging aggregation
-- Implement error tracking
-- Monitor database performance
-
-## Contributing
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/new-feature`
-3. Follow code style guidelines
-4. Write tests for new functionality
-5. Update documentation
-6. Submit pull request
-
-### Commit Message Format
-```
-type(scope): description
-
-feat(auth): add password reset functionality
-fix(db): resolve connection pool issue
-docs(api): update authentication examples
-```
-
-## Useful Commands
-
-```bash
-# Development
-python run.py                           # Start dev server
-alembic upgrade head                    # Apply migrations
-alembic revision --autogenerate -m ""   # Create migration
-
-# Docker
-docker-compose -f docker-compose.dev.yml up -d    # Start services
-docker-compose -f docker-compose.dev.yml logs -f  # View logs
-docker-compose -f docker-compose.dev.yml down     # Stop services
-
-# Database
-docker exec -it forum_postgres psql -U forum_user -d forum_db  # Connect to DB
-docker exec -it forum_redis redis-cli                          # Connect to Redis
-
-# Testing
-pytest                                  # Run tests
-pytest --cov=app                       # Run with coverage
-pytest -v tests/test_auth.py           # Run specific tests
-```
+**Ready for Phase 3 Development! 🚀**

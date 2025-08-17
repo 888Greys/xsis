@@ -8,17 +8,47 @@ A privacy-focused, anonymous forum platform built with FastAPI, PostgreSQL, and 
 ![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+## 🎉 **Current Status: Phase 2 Complete!**
+
+**✅ PHASE 1 - COMPLETED**
+- User Authentication System
+- Email Verification
+- Database Foundation
+- Docker Infrastructure
+
+**✅ PHASE 2 - COMPLETED** 
+- File Upload System with Security
+- Private Messaging System
+- Enhanced Database Schema
+- Advanced API Endpoints
+
+**🚀 READY FOR PHASE 3**
+- Real-time Notifications (WebSocket)
+- Advanced Search & Filtering
+- User Profiles & Preferences
+- Content Moderation Tools
+
+---
+
 ## 🚀 **Features**
 
-### **Core Functionality**
+### **✅ Core Functionality (Phase 1)**
 - ✅ **User Registration & Authentication** with email verification
 - ✅ **Anonymous Posting** capabilities
 - ✅ **JWT-based Authentication** with secure token handling
 - ✅ **Email Verification System** with HTML templates
 - ✅ **Password Reset** functionality
-- ✅ **Thread & Reply System** (ready for implementation)
-- ✅ **Private Messaging** (schema ready)
+- ✅ **Thread & Reply System** with full CRUD operations
 - ✅ **Category-based Organization**
+- ✅ **Forum Management** with pagination and search
+
+### **✅ Advanced Features (Phase 2)**
+- ✅ **File Upload System** - Images, documents, archives with validation
+- ✅ **File Attachments** - Attach files to threads, posts, and messages
+- ✅ **Private Messaging** - Full messaging system with conversations
+- ✅ **Message Search** - Search through private messages
+- ✅ **Enhanced Database** - New models and relationships
+- ✅ **Security Controls** - File type validation, size limits, access control
 
 ### **Privacy & Security**
 - 🔒 **Email Hashing** - Emails stored as SHA-256 hashes for privacy
@@ -28,99 +58,37 @@ A privacy-focused, anonymous forum platform built with FastAPI, PostgreSQL, and 
 - 🔒 **Input Validation** - Pydantic schemas with custom validators
 - 🔒 **SQL Injection Protection** - SQLAlchemy ORM with parameterized queries
 - 🔒 **Anonymous Identity Options** - Hide user identity on posts
-
-### **Technical Features**
-- ⚡ **FastAPI** - High-performance async API framework
-- ⚡ **PostgreSQL** - Robust relational database with ACID compliance
-- ⚡ **Redis** - Fast caching and session management
-- ⚡ **Docker Support** - Complete containerization
-- ⚡ **Database Migrations** - Alembic integration
-- ⚡ **Health Checks** - Built-in monitoring endpoints
-- ⚡ **API Documentation** - Auto-generated OpenAPI/Swagger docs
-
-## 🏗️ **Architecture**
-
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────��───────┐
-│   Frontend      │    │   FastAPI       │    │   PostgreSQL    │
-│   (Future)      │◄──►│   Backend       │◄──►│   Database      │
-│                 │    │                 │    │                 │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-                              │
-                              ▼
-                       ┌─────────────────┐
-                       │   Redis Cache   │
-                       │   & Sessions    │
-                       └─────────────────┘
-```
-
-## 🛠️ **Technology Stack**
-
-| Component | Technology | Version | Purpose |
-|-----------|------------|---------|---------|
-| **Backend** | FastAPI | 0.104+ | REST API framework |
-| **Database** | PostgreSQL | 15+ | Primary data storage |
-| **Cache** | Redis | 7+ | Session & caching |
-| **Auth** | JWT + bcrypt | Latest | Authentication |
-| **Email** | SMTP + HTML | - | Email verification |
-| **Deployment** | Docker | Latest | Containerization |
-| **Migration** | Alembic | 1.12+ | Database versioning |
+- 🔒 **File Security** - Type validation, size limits, hash deduplication
+- 🔒 **Access Control** - Public/private files, user permissions
 
 ## 🚀 **Quick Start**
 
 ### **Prerequisites**
 - Docker & Docker Compose
 - Python 3.11+ (for local development)
-- PostgreSQL 15+ (if running locally)
-- Redis 7+ (if running locally)
 
-### **Option 1: Docker (Recommended)**
+### **Docker Setup (Recommended)**
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/888Greys/xsis.git
+   git clone https://github.com/YOUR_USERNAME/xsis.git
    cd xsis
    ```
 
-2. **Configure environment:**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your settings
-   ```
-
-3. **Start all services:**
+2. **Start all services:**
    ```bash
    docker-compose -f docker-compose.dev.yml up -d
    ```
 
-4. **Verify deployment:**
+3. **Verify deployment:**
    ```bash
    curl http://localhost:8000/health
+   # Should return: {"status":"healthy","timestamp":...,"environment":"development"}
    ```
 
-### **Option 2: Local Development**
-
-1. **Setup Python environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Windows: venv\Scripts\activate
-   pip install -r requirements.txt
+4. **Access API documentation:**
    ```
-
-2. **Setup databases:**
-   ```bash
-   # Start PostgreSQL and Redis locally
-   # Update .env with local connection strings
-   ```
-
-3. **Run migrations:**
-   ```bash
-   alembic upgrade head
-   ```
-
-4. **Start the application:**
-   ```bash
-   python run.py
+   http://localhost:8000/docs
    ```
 
 ## 📋 **API Endpoints**
@@ -131,96 +99,56 @@ A privacy-focused, anonymous forum platform built with FastAPI, PostgreSQL, and 
 | `POST` | `/api/v1/auth/register` | Register new user | ❌ |
 | `POST` | `/api/v1/auth/login` | User login | ❌ |
 | `POST` | `/api/v1/auth/verify-email` | Verify email address | ❌ |
-| `POST` | `/api/v1/auth/forgot-password` | Request password reset | ❌ |
-| `POST` | `/api/v1/auth/reset-password` | Reset password | ❌ |
 | `GET` | `/api/v1/auth/me` | Get current user info | ✅ |
-| `GET` | `/api/v1/auth/check-username/{username}` | Check username availability | ❌ |
 
-### **System**
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/health` | Health check |
-| `GET` | `/docs` | API documentation |
-| `GET` | `/` | API information |
+### **Forum Management**
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| `GET` | `/api/v1/forum/categories` | List all categories | ❌ |
+| `POST` | `/api/v1/forum/categories` | Create new category | ✅ |
+| `GET` | `/api/v1/forum/threads` | List threads with pagination | ❌ |
+| `POST` | `/api/v1/forum/threads` | Create new thread | ✅ |
+| `GET` | `/api/v1/forum/posts` | List posts with pagination | ❌ |
+| `POST` | `/api/v1/forum/posts` | Create new post | ✅ |
+| `POST` | `/api/v1/forum/search` | Search threads and posts | ❌ |
 
-## 🧪 **Testing the API**
+### **File Management (Phase 2)**
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| `POST` | `/api/v1/files/upload` | Upload file (images, docs, archives) | ✅ |
+| `GET` | `/api/v1/files/my-files` | List user's uploaded files | ✅ |
+| `GET` | `/api/v1/files/{file_id}` | Get file information | ❌* |
+| `GET` | `/api/v1/files/{file_id}/download` | Download file | ❌* |
+| `DELETE` | `/api/v1/files/{file_id}` | Delete file | ✅ |
+| `POST` | `/api/v1/files/attach/thread/{thread_id}` | Attach file to thread | ✅ |
+| `POST` | `/api/v1/files/attach/post/{post_id}` | Attach file to post | ✅ |
 
-### **Register a New User**
-```bash
-curl -X POST "http://localhost:8000/api/v1/auth/register" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "testuser",
-    "email": "test@example.com",
-    "password": "SecurePass123!",
-    "confirm_password": "SecurePass123!"
-  }'
-```
+### **Private Messaging (Phase 2)**
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| `POST` | `/api/v1/messages/send` | Send private message | ✅ |
+| `GET` | `/api/v1/messages/inbox` | Get inbox messages | ✅ |
+| `GET` | `/api/v1/messages/sent` | Get sent messages | ✅ |
+| `GET` | `/api/v1/messages/conversation/{user_id}` | Get conversation with user | ✅ |
+| `GET` | `/api/v1/messages/unread-count` | Get unread message count | ✅ |
+| `POST` | `/api/v1/messages/search` | Search messages | ✅ |
 
-### **Login**
-```bash
-curl -X POST "http://localhost:8000/api/v1/auth/login" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "testuser",
-    "password": "SecurePass123!"
-  }'
-```
-
-### **Check Username Availability**
-```bash
-curl "http://localhost:8000/api/v1/auth/check-username/newuser"
-```
-
-## ⚙️ **Configuration**
-
-### **Environment Variables**
-
-Create a `.env` file based on `.env.example`:
-
-```env
-# Database Configuration
-DATABASE_URL=postgresql://forum_user:forum_password@localhost:5433/forum_db
-
-# Security
-SECRET_KEY=your-super-secret-key-change-this-in-production
-ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=30
-
-# Email Configuration (for verification emails)
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USERNAME=your-email@gmail.com
-SMTP_PASSWORD=your-app-password
-FROM_EMAIL=noreply@yourforum.com
-
-# Redis Configuration
-REDIS_URL=redis://:redis_password@localhost:6380/0
-
-# Application Settings
-DEBUG=true
-ENVIRONMENT=development
-DOMAIN=localhost:8000
-```
-
-### **Email Setup (Gmail Example)**
-1. Enable 2-factor authentication on Gmail
-2. Generate an app-specific password
-3. Use the app password in `SMTP_PASSWORD`
+*_Auth required for private files_
 
 ## 🗄️ **Database Schema**
 
-### **Users Table**
-- Privacy-focused design with hashed emails
-- Email verification workflow
-- Password reset functionality
-- Anonymous posting options
+### **Core Tables (Phase 1)**
+- **users** - User accounts with hashed emails
+- **categories** - Forum categories
+- **threads** - Discussion threads
+- **posts** - Thread replies and comments
+- **private_messages** - Direct user messaging
 
-### **Forum Structure** (Ready for Implementation)
-- Categories for organizing discussions
-- Threads with anonymous posting options
-- Nested replies system
-- Private messaging between users
+### **Enhanced Tables (Phase 2)**
+- **file_uploads** - File metadata and storage info
+- **thread_attachments** - Files attached to threads
+- **post_attachments** - Files attached to posts
+- **message_attachments** - Files attached to messages
 
 ## 🐳 **Docker Commands**
 
@@ -232,135 +160,117 @@ docker-compose -f docker-compose.dev.yml up -d
 docker-compose -f docker-compose.dev.yml ps
 
 # View logs
-docker logs forum_api
-docker logs forum_postgres
-docker logs forum_redis
+docker-compose -f docker-compose.dev.yml logs
 
 # Stop all services
 docker-compose -f docker-compose.dev.yml down
 
-# Rebuild and restart
+# Rebuild after code changes
 docker-compose -f docker-compose.dev.yml up -d --build
-
-# View resource usage
-docker stats
 ```
 
-## 🔧 **Development**
+## 🚀 **GitHub Setup & Deployment**
 
-### **Project Structure**
-```
-xsis/
-├── app/
-│   ├── api/                 # API route handlers
-│   ├── core/                # Core utilities (security, email)
-│   ├── models/              # Database models
-│   ├── schemas/             # Pydantic schemas
-│   ├── services/            # Business logic
-│   ├── config.py            # Configuration
-│   ├── database.py          # Database setup
-│   └── main.py              # FastAPI application
-├── alembic/                 # Database migrations
-├── docker-compose.dev.yml   # Development Docker setup
-├── Dockerfile               # Container definition
-├── requirements.txt         # Python dependencies
-├── run.py                   # Development server
-└── README.md               # This file
-```
+### **Initial GitHub Setup**
 
-### **Adding New Features**
+1. **Create GitHub repository:**
+   - Go to GitHub and create a new repository named `xsis`
+   - Don't initialize with README (we already have one)
 
-1. **Create database models** in `app/models/`
-2. **Add Pydantic schemas** in `app/schemas/`
-3. **Implement business logic** in `app/services/`
-4. **Create API routes** in `app/api/`
-5. **Generate migrations**: `alembic revision --autogenerate -m "description"`
-6. **Apply migrations**: `alembic upgrade head`
+2. **Initialize and push:**
+   ```bash
+   git init
+   git add .
+   git commit -m "Phase 2 complete: File uploads and private messaging"
+   git remote add origin https://github.com/YOUR_USERNAME/xsis.git
+   git branch -M main
+   git push -u origin main
+   ```
 
-### **Code Style**
-- Follow PEP 8 guidelines
-- Use type hints throughout
-- Document functions and classes
-- Write comprehensive tests
+### **Resuming Development Later**
 
-## 🚀 **Deployment**
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/xsis.git
+   cd xsis
+   ```
 
-### **Production Checklist**
-- [ ] Change `SECRET_KEY` to a secure random value
-- [ ] Set `DEBUG=false`
-- [ ] Configure production database
-- [ ] Set up SSL/TLS certificates
-- [ ] Configure email service
-- [ ] Set up monitoring and logging
-- [ ] Configure backup strategy
+2. **Start the application:**
+   ```bash
+   docker-compose -f docker-compose.dev.yml up -d
+   ```
 
-### **Environment-Specific Configs**
-- **Development**: `docker-compose.dev.yml`
-- **Production**: Update environment variables for production use
+3. **Verify everything works:**
+   ```bash
+   curl http://localhost:8000/health
+   ```
 
-## 🔒 **Security Considerations**
+## 🎯 **Development Roadmap**
 
-### **Implemented Security Measures**
+### **✅ Phase 1: Foundation (COMPLETED)**
+- ✅ User authentication system
+- ✅ Email verification
+- ✅ Basic forum structure
+- ✅ Docker containerization
+
+### **✅ Phase 2: Advanced Features (COMPLETED)**
+- ✅ File upload system with security
+- ✅ Private messaging system
+- ✅ File attachments for threads/posts/messages
+- ✅ Enhanced database schema
+
+### **🚀 Phase 3: Real-time & Enhancement (NEXT)**
+- [ ] WebSocket integration for real-time notifications
+- [ ] Advanced search with full-text capabilities
+- [ ] User profiles and preferences
+- [ ] Content moderation tools
+
+### **🔮 Phase 4: Advanced Privacy & Scaling**
+- [ ] End-to-end encryption for messages
+- [ ] Advanced anonymity features
+- [ ] Horizontal scaling capabilities
+- [ ] Mobile API optimizations
+
+## 🔒 **Security Features**
+
 - ✅ Password hashing with bcrypt
 - ✅ JWT token authentication
 - ✅ Email address hashing for privacy
 - ✅ Input validation and sanitization
 - ✅ SQL injection protection
-- ✅ Rate limiting capabilities
-- ✅ Secure headers and CORS configuration
+- ✅ File type and size validation
+- ✅ Access control for file downloads
+- ✅ Message privacy controls
 
-### **Additional Security Recommendations**
-- Use HTTPS in production
-- Implement proper logging and monitoring
-- Regular security audits
-- Keep dependencies updated
-- Use environment-specific secrets management
+## 📊 **File Upload Specifications (Phase 2)**
+
+### **Supported File Types**
+- **Images**: JPEG, PNG, GIF, WebP, SVG (max 10MB)
+- **Documents**: PDF, TXT, DOC, DOCX, XLS, XLSX (max 50MB)
+- **Archives**: ZIP, RAR, 7Z (max 100MB)
+
+### **Security Features**
+- File type validation using MIME types
+- Size limits per file category
+- SHA-256 hash deduplication
+- Organized storage: `uploads/YYYY/MM/filename`
+- Access control (public/private files)
 
 ## 🤝 **Contributing**
 
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/amazing-feature`
 3. Make your changes
-4. Add tests for new functionality
-5. Commit your changes: `git commit -m 'Add amazing feature'`
-6. Push to the branch: `git push origin feature/amazing-feature`
-7. Open a Pull Request
+4. Commit your changes: `git commit -m 'Add amazing feature'`
+5. Push to the branch: `git push origin feature/amazing-feature`
+6. Open a Pull Request
 
 ## 📝 **License**
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## ⚠️ **Legal Notice**
-
-This software is provided for educational and legitimate use only. Users are responsible for complying with all applicable laws and regulations. The developers are not responsible for any misuse of this software.
-
-## 🆘 **Support**
-
-- **Documentation**: Visit `/docs` endpoint when running
-- **Health Check**: Visit `/health` endpoint
-- **Issues**: Open an issue on GitHub
-- **Discussions**: Use GitHub Discussions for questions
-
-## 🎯 **Roadmap**
-
-### **Phase 1: Core Forum Features** (Next)
-- [ ] Thread creation and management
-- [ ] Post replies and nested comments
-- [ ] Category management
-- [ ] Search functionality
-
-### **Phase 2: Advanced Features**
-- [ ] Real-time notifications
-- [ ] File upload support
-- [ ] Advanced moderation tools
-- [ ] User reputation system
-
-### **Phase 3: Enhanced Privacy**
-- [ ] Tor integration
-- [ ] End-to-end encryption for messages
-- [ ] Advanced anonymity features
-- [ ] Content expiration
+This project is licensed under the MIT License.
 
 ---
+
+**🎉 Phase 2 Complete! Ready for Phase 3 Development**
 
 **Built with ❤️ for privacy and anonymity**

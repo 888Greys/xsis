@@ -13,6 +13,9 @@ import logging
 from app.config import settings
 from app.database import engine, Base
 from app.api.auth import router as auth_router
+from app.api.forum import router as forum_router
+from app.api.files import router as files_router
+from app.api.messages import router as messages_router
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -116,6 +119,9 @@ async def root():
 
 # Include routers
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(forum_router, prefix="/api/v1")
+app.include_router(files_router, prefix="/api/v1")
+app.include_router(messages_router, prefix="/api/v1")
 
 
 # Startup event
